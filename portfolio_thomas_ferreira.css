@@ -916,7 +916,7 @@
     .portrait-frame {
       position: relative;
       width: 100%;
-      max-width: 440px;
+      max-width: 400px;
       aspect-ratio: 4 / 5;
       background-color: var(--surface);
       overflow: hidden;
