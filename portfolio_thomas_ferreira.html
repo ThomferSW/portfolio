@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thomas Ferreira — Développeur Web, CSS &amp; Audiovisuel</title>
+  <meta name="description"
+    content="Portfolio de Thomas Ferreira, étudiant en 2e année de BUT MMI à l'IUT Gustave Eiffel. Développement web, CSS, accessibilité RGAA/WCAG et audiovisuel." />
+
+  <!-- Typographies éditoriales : Archivo (titres) + Newsreader italic (accents) + Work Sans (corps) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Work+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <!-- GSAP 3.12 (animations 2D uniquement, sans aucune 3D) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+
+  <link rel="stylesheet" href="portfolio_thomas_ferreira.css" />
+</head>
+
+<body>
+
+  <!-- Lien d'évitement RGAA -->
+  <a href="#scene-principale" class="skip-link">Aller au contenu principal</a>
+
+  <!-- Région d'annonces dynamiques pour les lecteurs d'écran -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Curseur circulaire bleu "Voir" -->
+  <div id="cursor-voir" class="cursor-voir" aria-hidden="true">Voir</div>
+
+  <!-- Rideaux de transition plein écran -->
+  <div id="curtain-blue" class="curtain curtain-blue" aria-hidden="true"></div>
+  <div id="curtain-dark" class="curtain curtain-dark" aria-hidden="true"></div>
+
+  <!-- Écran d'ouverture / rideau GSAP -->
+  <div id="intro-curtain" class="intro-curtain" role="region" aria-label="Introduction">
+    <p class="intro-name">Thomas Ferreira</p>
+    <p class="intro-sub">Développeur web, CSS &amp; audiovisuel</p>
+    <button id="intro-enter" type="button" class="intro-enter u-link">
+      Découvrir <span class="blue" aria-hidden="true">→</span>
+    </button>
+  </div>
+
+  <!-- NAVIGATION FIXE AUX 4 COINS -->
+  <header aria-label="Navigation principale">
+    <!-- Haut gauche -->
+    <a href="#scene-principale" id="nav-home" class="corner corner-tl u-link" aria-current="true">
+      Thomas Ferreira
+    </a>
+
+    <!-- Haut droite -->
+    <nav class="corner corner-tr" aria-label="Menu">
+      <button id="nav-work" type="button" class="u-link" aria-current="true">
+        Work<span class="serif-it blue" id="work-count">(06)</span>
+      </button>
+      <button id="nav-about" type="button" class="u-link" aria-current="false">
+        À propos
+      </button>
+    </nav>
+
+    <!-- Bas gauche -->
+    <nav class="corner corner-bl" aria-label="Réseaux et contact">
+      <a href="https://github.com/ThomferSW" target="_blank" rel="noopener noreferrer" class="u-link">github</a>
+      <span class="corner-sep" aria-hidden="true">·</span>
+      <a href="https://www.linkedin.com/in/thomas-ferreira06" target="_blank" rel="noopener noreferrer" class="u-link">linkedin</a>
+      <span class="corner-sep" aria-hidden="true">·</span>
+      <a href="mailto:thomas.ferreira@exemple.fr" class="u-link">contact</a>
+    </nav>
+
+    <!-- Bas droite -->
+    <div class="corner corner-br" aria-label="Crédits et adresse e-mail">
+      <span class="design-credit">design &amp; code — thomas</span>
+      <div>
+        <span id="copy-note" class="copy-note" aria-hidden="true">copié</span>
+        <button id="copy-email" type="button" class="u-link"
+          aria-label="Copier l'adresse e-mail thomas.ferreira@exemple.fr">
+          thomas.ferreira@exemple.fr
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SCÈNE PRINCIPALE PLEIN ÉCRAN -->
+  <main id="scene-principale" class="stage" tabindex="-1">
+
+    <!-- Composition typographique expressive avec parallaxe 2D souris -->
+    <section class="hero-typo" aria-label="Présentation">
+      <h1 class="sr-only">Thomas Ferreira — Développeur Web, CSS, Accessibilité et Audiovisuel</h1>
+      <p class="hero-typo-line" id="typo-l1" aria-hidden="true">Développeur Web</p>
+      <p class="hero-typo-line hero-typo-line--center" id="typo-l2" aria-hidden="true">(css &amp; accessibilité)</p>
+      <p class="hero-typo-line hero-typo-line--right" id="typo-l3" aria-hidden="true">&amp; audiovisuel</p>
+    </section>
+
+    <!-- Barre discrète de bascule Filmstrip / Vue liste -->
+    <div class="mode-bar">
+      <span class="mode-hint" id="mode-hint">Glisser ou défiler horizontalement —</span>
+      <button id="toggle-view" type="button" class="u-link" aria-pressed="false"
+        aria-label="Basculer entre le parcours horizontal et la vue liste">
+        Vue liste
+      </button>
+    </div>
+
+    <!-- 1. PARCOURS HORIZONTAL / FILMSTRIP ÉDITORIAL (6 emplacements vides) -->
+    <section id="filmstrip-viewport" class="filmstrip-viewport" aria-label="Galerie horizontale des projets">
+      <div id="filmstrip-track" class="filmstrip-track"></div>
+    </section>
+
+    <!-- Grand titre centré au bas au survol d'un projet -->
+    <p id="hover-title-banner" class="hover-title-banner" aria-hidden="true"></p>
+
+    <!-- 2. VUE LISTE ÉDITORIALE (index empilé) -->
+    <section id="list-view" class="list-view" aria-label="Index des projets en vue liste">
+      <div class="list-head">
+        <h2 class="list-heading">Index <span class="serif-it blue">(06)</span></h2>
+        <button id="back-to-filmstrip" type="button" class="u-link">Vue galerie</button>
+      </div>
+      <ul id="editorial-list" class="editorial-list"></ul>
+    </section>
+
+    <!-- Aperçu flottant de la vue liste -->
+    <div id="list-preview" class="list-preview" aria-hidden="true">
+      <img id="list-preview-img" src="" alt="" />
+      <div id="list-preview-label" class="list-preview-label">
+        <span id="list-preview-index" class="serif-it blue">( 01 )</span>
+        <span id="list-preview-file">assets/projet-01.jpg</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- VUE PROJET PLEIN ÉCRAN (OVERLAY ACCESSIBLE) -->
+  <div id="project-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="detail-title"
+    aria-describedby="detail-desc">
+    <div class="overlay-bar">
+      <button id="project-close" type="button" class="u-link overlay-bar-left" aria-label="Fermer la fiche projet">
+        Fermer
+      </button>
+      <span id="detail-counter" class="overlay-bar-center">( 01 / 06 )</span>
+      <div class="overlay-bar-right">
+        <button id="project-prev-top" type="button" class="u-link" aria-label="Projet précédent">←</button>
+        <button id="project-next-top" type="button" class="u-link" aria-label="Projet suivant">→</button>
+      </div>
+    </div>
+
+    <div class="overlay-body">
+      <div class="project-detail-head">
+        <h2 id="detail-title" class="project-detail-title">Projet 01</h2>
+        <span id="detail-year" class="project-detail-year">( 2026 )</span>
+      </div>
+
+      <div class="project-detail-grid">
+        <div>
+          <dl class="detail-meta-list">
+            <div class="detail-meta-row">
+              <dt>Catégorie</dt>
+              <dd id="detail-category">—</dd>
+            </div>
+            <div class="detail-meta-row">
+              <dt>Rôle</dt>
+              <dd id="detail-role">—</dd>
+            </div>
+            <div class="detail-meta-row">
+              <dt>Outils</dt>
+              <dd id="detail-tools">—</dd>
+            </div>
+            <div class="detail-meta-row">
+              <dt>Lien</dt>
+              <dd id="detail-url">—</dd>
+            </div>
+          </dl>
+          <p id="detail-desc" class="detail-desc"></p>
+        </div>
+
+        <div id="detail-gallery" class="detail-gallery"></div>
+      </div>
+
+      <div class="overlay-nav-footer">
+        <button id="project-prev-bottom" type="button" class="u-link">← Précédent</button>
+        <button id="project-next-bottom" type="button" class="u-link">Suivant →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VUE « À PROPOS » PLEIN ÉCRAN (accessible, 1 photo portrait 4:5) -->
+  <div id="about-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="overlay-bar">
+      <button id="about-close" type="button" class="u-link overlay-bar-left" aria-label="Fermer la page À propos">
+        Fermer
+      </button>
+      <span class="overlay-bar-center">( à propos )</span>
+      <span class="overlay-bar-right overlay-bar-year serif-it">2026</span>
+    </div>
+
+    <div class="overlay-body">
+      <div class="about-grid">
+        <!-- Colonne gauche : 1 grand emplacement photo portrait 4:5 -->
+        <figure class="portrait-figure">
+          <div class="portrait-frame">
+            <img id="portrait-img" src="assets/portrait.jpg" alt="Portrait de Thomas Ferreira" />
+            <div id="portrait-watermark" class="slot-watermark" aria-hidden="true">
+              <span class="slot-index">( portrait )</span>
+              <span class="slot-file">assets/portrait.jpg · 4:5</span>
+            </div>
+          </div>
+          <figcaption class="portrait-caption">
+            Thomas Ferreira — Bussy-Saint-Georges
+          </figcaption>
+        </figure>
+
+        <!-- Colonne droite : Présentation authentique -->
+        <div>
+          <h2 id="about-title" class="about-title">
+            À propos<span class="serif-it blue">.</span>
+          </h2>
+
+          <div class="about-copy">
+            <p>
+              Je m’appelle <strong>Thomas Ferreira</strong>, j’ai 20 ans et je suis étudiant en deuxième année de
+              <strong>BUT MMI à l’IUT Gustave Eiffel</strong> (Champs-sur-Marne), basé à Bussy-Saint-Georges.
+            </p>
+            <p>
+              Je m’intéresse particulièrement au <strong>CSS</strong>, au <strong>développement web back-end</strong> et
+              à l’<strong>accessibilité (RGAA, WCAG, Opquast)</strong>. J’aime construire des interfaces sobres, rapides
+              et lisibles par toutes et tous.
+            </p>
+            <p>
+              J’ai réalisé un stage en développement web et cybersécurité chez <strong>OGI à Lognes</strong>, ainsi
+              qu’une vidéo making-of au format 9:16 pour <strong>TF1</strong>. En dehors de l’écran, je joue au tennis
+              et je prépare une expédition dans le <strong>désert marocain en 2027</strong>.
+            </p>
+          </div>
+
+          <div class="skills-table" aria-label="Savoir-faire">
+            <div class="skills-row">
+              <h3 class="skills-label">Intégration &amp; CSS</h3>
+              <p class="skills-value">HTML, CSS, Tailwind, Responsive, Accessibilité RGAA / WCAG</p>
+            </div>
+            <div class="skills-row">
+              <h3 class="skills-label">Développement</h3>
+              <p class="skills-value">JavaScript, PHP, PDO, MySQL, WordPress</p>
+            </div>
+            <div class="skills-row">
+              <h3 class="skills-label">Création &amp; Audiovisuel</h3>
+              <p class="skills-value">Figma, Photoshop, Illustrator, Premiere Pro, After Effects, Tournage &amp; Montage
+              </p>
+            </div>
+          </div>
+
+          <p class="about-stage-note">
+            <span class="serif-it blue">Recherche de stage :</span> 8 semaines minimum entre avril et juin 2027.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT : DONNÉES PROJETS, FILMSTRIP, VUE LISTE, OVERLAYS & GSAP
+       ===================================================================== -->
+  <script src="portfolio_thomas_ferreira.js" defer></script>
+</body>
+
+</html>
